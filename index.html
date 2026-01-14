@@ -1,0 +1,195 @@
+index.html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>muhhhh — магазин грибів</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f4f7f3;
+  --text: #1f2d1f;
+  --accent: #6aa84f;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 30px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.lang button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 10px;
+  opacity: 0.6;
+}
+
+.lang button.active {
+  opacity: 1;
+  font-weight: 600;
+}
+
+.hero {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.products {
+  padding: 60px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.product h3 {
+  margin-bottom: 10px;
+}
+
+.product p {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.contact {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact a {
+  display: inline-block;
+  margin: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">muhhhh</div>
+  <div class="lang">
+    <button onclick="setLang('uk')" class="active" id="btn-uk">UA</button>
+    <button onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 id="title">Магазин грибів</h1>
+  <p id="desc">
+    Легкий, природний продукт для тих, хто цінує якість, усвідомленість та сучасний стиль життя.
+  </p>
+</section>
+
+<section class="products">
+  <div class="product">
+    <h3 id="p1">Товар 1</h3>
+    <p id="p1d">Опис товару буде тут</p>
+  </div>
+  <div class="product">
+    <h3 id="p2">Товар 2</h3>
+    <p id="p2d">Опис товару буде тут</p>
+  </div>
+  <div class="product">
+    <h3 id="p3">Товар 3</h3>
+    <p id="p3d">Опис товару буде тут</p>
+  </div>
+  <div class="product">
+    <h3 id="p4">Товар 4</h3>
+    <p id="p4d">Опис товару буде тут</p>
+  </div>
+</section>
+
+<section class="contact">
+  <h2 id="contactTitle">Контакти</h2>
+  <a href="tel:+380736610100">📞 +380736610100</a><br/>
+  <a href="https://t.me/+380736610100" target="_blank">Telegram</a>
+  <a href="viber://chat?number=+380736610100">Viber</a>
+  <a href="https://wa.me/380736610100" target="_blank">WhatsApp</a>
+</section>
+
+<footer>
+  © muhhhh
+</footer>
+
+<script>
+const text = {
+  uk: {
+    title: "Магазин грибів",
+    desc: "Легкий, природний продукт для тих, хто цінує якість, усвідомленість та сучасний стиль життя.",
+    contact: "Контакти"
+  },
+  en: {
+    title: "Mushroom Store",
+    desc: "A light, natural product for people who value quality, mindfulness, and modern lifestyle.",
+    contact: "Contacts"
+  }
+};
+
+function setLang(lang) {
+  document.getElementById("title").innerText = text[lang].title;
+  document.getElementById("desc").innerText = text[lang].desc;
+  document.getElementById("contactTitle").innerText = text[lang].contact;
+
+  document.getElementById("btn-uk").classList.remove("active");
+  document.getElementById("btn-en").classList.remove("active");
+  document.getElementById("btn-" + lang).classList.add("active");
+}
+</script>
+
+</body>
+</html>
+Commit new file
